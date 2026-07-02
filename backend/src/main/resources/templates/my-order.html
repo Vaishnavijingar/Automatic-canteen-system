@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Order - Canteen</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="order-page">
+    <div class="page-shell">
+      <header class="site-header order-header">
+        <div class="logo">Canteen</div>
+        <div><a href="/" class="back-link">Back to Dashboard</a></div>
+      </header>
+
+      <main class="checkout-main" style="margin-top:20px">
+        <section class="panel checkout-shell">
+          <div class="panel-heading">
+            <h2>My Order</h2>
+            <p>Review your selected items before placing the order.</p>
+          </div>
+
+          <div id="cart-items" class="cart-items"></div>
+
+          <div class="summary-box">
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+            <div class="summary-row"><span>Service Charge</span><strong id="service-charge">₹0</strong></div>
+            <div class="summary-row total"><span>Total</span><strong id="total">₹0</strong></div>
+          </div>
+
+          <form id="order-form" class="order-form" style="max-width:480px;margin-top:10px">
+            <label>
+              Customer Name
+              <input type="text" id="customer-name" placeholder="Enter your name" required />
+            </label>
+            <label>
+              Table / Room No.
+              <input type="text" id="table-no" placeholder="e.g. A12" required />
+            </label>
+            <label>
+              Payment Type
+              <select id="payment-type">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="UPI">UPI</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-btn full-width">Place Order</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js"></script>
+    <script>
+      renderCart && renderCart();
+      renderDrawer && renderDrawer();
+    </script>
+  </body>
+</html>

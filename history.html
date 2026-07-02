@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History - Canteen</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="order-page">
+    <div class="page-shell">
+      <header class="site-header order-header">
+        <div class="logo">Canteen</div>
+        <div class="header-actions">
+          <a href="index.html" class="back-link">Back to Menu</a>
+          <a href="cart.html" class="cart-btn">Checkout</a>
+        </div>
+      </header>
+
+      <main class="checkout-main">
+        <section class="panel checkout-shell">
+          <div class="panel-heading">
+            <h2>Order History</h2>
+            <p>All your placed orders are stored here.</p>
+          </div>
+
+          <section class="stats-grid history-stats">
+            <article class="stat-card">
+              <span class="stat-label">Orders Placed</span>
+              <strong id="history-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Revenue</span>
+              <strong id="history-revenue">₹0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Pending</span>
+              <strong id="history-pending">0</strong>
+            </article>
+          </section>
+
+          <div id="history-orders" class="orders-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      renderHistoryPage && renderHistoryPage();
+    </script>
+  </body>
+</html>

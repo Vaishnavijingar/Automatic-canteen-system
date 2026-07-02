@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatic Canteen Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="logo">Canteen</div>
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Search for dishes, restaurants or cuisines" />
+        </div>
+        <div class="header-actions">
+          <a class="secondary-link" href="history.html">Order History</a>
+          <a class="cart-btn" href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+      </header>
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Smart Ordering • Faster Billing • Less Waiting</p>
+          <h1>Automatic Canteen Management System</h1>
+          <p class="hero-text">
+            A modern digital experience for placing orders, tracking billing, and managing canteen operations smoothly.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Today's Service</h2>
+          <p>Quick ordering, accurate billing, and live order updates.</p>
+          <button class="primary-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Browse Menu
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Orders Today</span>
+            <strong id="orders-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Revenue</span>
+            <strong id="revenue-count">₹0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending</span>
+            <strong id="pending-count">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div>
+            <section class="categories">
+              <button class="cat-btn" onclick="filterBy('All')">All</button>
+              <button class="cat-btn" onclick="filterBy('Burgers')">Burgers</button>
+              <button class="cat-btn" onclick="filterBy('Wraps')">Wraps</button>
+              <button class="cat-btn" onclick="filterBy('Beverages')">Beverages</button>
+              <button class="cat-btn" onclick="filterBy('Fries')">Fries</button>
+            </section>
+            <section id="menu" class="panel">
+              <div class="panel-heading">
+                <h2>Menu</h2>
+                <p>Select delicious items for your order.</p>
+              </div>
+              <div id="menu-items" class="menu-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Order History</h2>
+                <p>See all placed orders from the dedicated history page.</p>
+              </div>
+              <a class="primary-btn full-width" href="history.html" style="display:inline-block; text-align:center; text-decoration:none;">View Order History</a>
+            </section>
+          </div>
+
+          <aside class="panel sidebar">
+            <div class="panel-heading">
+              <h2>My Order</h2>
+              <p>Open the dedicated order page to review your cart and place the order.</p>
+            </div>
+            <div class="summary-box">
+              <div class="summary-row">
+                <span>Cart Items</span>
+                <strong id="cart-count-badge">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Status</span>
+                <strong>Ready</strong>
+              </div>
+            </div>
+
+            <a class="primary-btn full-width" href="my-order.html" style="display:inline-block; text-align:center; text-decoration:none;">Open My Order</a>
+          </aside>
+        </section>
+      </main>
+    </div>
+          <div id="item-modal" class="modal" onclick="hideModal(event)">
+            <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+              <button class="modal-close" onclick="hideModal(event)">×</button>
+              <img id="modal-image" src="" alt="" class="modal-img"/>
+              <h3 id="modal-name"></h3>
+              <p id="modal-desc"></p>
+              <div class="modal-price">Price: <strong id="modal-price"></strong></div>
+              <button id="modal-add" class="primary-btn">Add to Cart</button>
+            </div>
+
+            <aside id="cart-drawer" class="cart-drawer">
+              <div class="drawer-header">
+                <h3>Your Cart</h3>
+                <button onclick="toggleCart()" class="modal-close">×</button>
+              </div>
+              <div id="drawer-items" class="drawer-items"></div>
+              <div class="drawer-footer">
+                <div class="drawer-total">Total: <strong id="drawer-total">₹0</strong></div>
+                <button class="primary-btn full-width" onclick="checkout()">Checkout</button>
+              </div>
+            </aside>
+          </div>
+
+          <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Order Successful</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main style="max-width:800px;margin:60px auto;text-align:center">
+      <h1>Order Placed Successfully!</h1>
+      <p id="order-msg">Thank you. Your order has been received.</p>
+      <section id="order-summary" style="margin-top:20px"></section>
+      <p style="margin-top:20px"><a href="index.html">Back to Menu</a></p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function getQuery(name){ const params=new URLSearchParams(window.location.search); return params.get(name); }
+    const id = getQuery('id');
+    const orders = JSON.parse(localStorage.getItem('canteen-orders')||'[]');
+    const order = orders.find(o=>String(o.id)===String(id)) || orders[orders.length-1];
+    if(order){
+      document.getElementById('order-msg').textContent = `Thanks ${order.customerName}! Your order #${order.id} is ${order.status}.`;
+      const s = document.getElementById('order-summary');
+      s.innerHTML = `<div class="panel"><h3>Order Summary</h3><p>Table: ${order.tableNo}</p><p>Items: ${order.items.map(i=>`${i.name} x ${i.quantity}`).join(', ')}</p><p>Total: ₹${order.total}</p></div>`;
+    }
+  </script>
+</body>
+</html>

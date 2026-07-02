@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatic Canteen Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Smart Ordering • Faster Billing • Less Waiting</p>
+          <h1>Automatic Canteen Management System</h1>
+          <p class="hero-text">
+            A modern digital experience for placing orders, tracking billing, and managing canteen operations smoothly.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Today's Service</h2>
+          <p>Quick ordering, accurate billing, and live order updates.</p>
+          <button class="primary-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Browse Menu
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Orders Today</span>
+            <strong id="orders-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Revenue</span>
+            <strong id="revenue-count">₹0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending</span>
+            <strong id="pending-count">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div>
+            <section id="menu" class="panel">
+              <div class="panel-heading">
+                <h2>Menu</h2>
+                <p>Select delicious items for your order.</p>
+              </div>
+              <div id="menu-items" class="menu-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Recent Orders</h2>
+                <p>Manage and mark completed orders.</p>
+              </div>
+              <div id="orders-list" class="orders-list"></div>
+            </section>
+          </div>
+
+          <aside class="panel sidebar">
+            <div class="panel-heading">
+              <h2>My Order</h2>
+              <p>Open the dedicated order page to review your cart and place the order.</p>
+            </div>
+            <div class="summary-box">
+              <div class="summary-row">
+                <span>Cart Items</span>
+                <strong id="cart-count-badge">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Status</span>
+                <strong>Ready</strong>
+              </div>
+            </div>
+
+            <a class="primary-btn full-width" href="/my-order" style="display:inline-block; text-align:center; text-decoration:none;">Open My Order</a>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

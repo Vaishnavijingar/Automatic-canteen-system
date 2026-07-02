@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --panel: #111c35;
+  --panel-2: #172544;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: var(--text);
+}
+.page-shell { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 28px; background: rgba(17, 28, 53, 0.9); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 0.24em; color: var(--accent); font-weight: 700; font-size: 0.75rem; }
+.hero h1 { margin: 8px 0; font-size: 2.2rem; }
+.hero-text { color: var(--muted); max-width: 660px; line-height: 1.6; }
+.hero-card { min-width: 280px; padding: 20px; background: linear-gradient(135deg, var(--accent), #fb923c); border-radius: 20px; color: #111827; }
+.primary-btn { border: none; background: var(--accent-2); color: white; padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.primary-btn:hover { transform: translateY(-1px); }
+.dashboard { margin-top: 24px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.stat-card, .panel {
+  background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+}
+.stat-card strong { display: block; font-size: 1.6rem; margin-top: 4px; }
+.stat-label { color: var(--muted); font-size: 0.95rem; }
+.content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.panel-heading { margin-bottom: 14px; }
+.panel-heading h2 { margin: 0 0 4px; }
+.panel-heading p { margin: 0; color: var(--muted); }
+.menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.menu-card { background: var(--panel-2); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.menu-card h3 { margin: 0; }
+.menu-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.small-btn { border: none; background: rgba(34, 197, 94, 0.2); color: #bbf7d0; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.sidebar { align-self: start; }
+.cart-items { min-height: 120px; display: flex; flex-direction: column; gap: 8px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); }
+.summary-box { margin: 14px 0; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.05); }
+.summary-row { display: flex; justify-content: space-between; margin: 6px 0; }
+.summary-row.total { font-size: 1.06rem; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); }
+.order-form { display: flex; flex-direction: column; gap: 10px; }
+.order-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.order-form input, .order-form select { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.8); color: white; }
+.full-width { width: 100%; }
+.orders-list { display: flex; flex-direction: column; gap: 10px; }
+.order-card { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.05); }
+.empty-state { color: var(--muted); font-size: 0.95rem; }
+.badge { padding: 4px 10px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #fde68a; }
+.badge.done { background: rgba(34,197,94,0.2); color: #bbf7d0; }
+.top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+@media (max-width: 960px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .menu-grid { grid-template-columns: 1fr; }
+}
